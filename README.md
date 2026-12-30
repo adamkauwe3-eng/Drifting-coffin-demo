@@ -16,9 +16,8 @@ Open the page, pick Connection, and bring a model. The Manual in the menu explai
 
 ## Put it on GitHub Pages
 
-2. Put everything in this folder at the top of the repository.
-3. In the repository's Settings, under Pages, publish from the main branch.
-4. Open the address GitHub gives you. On a phone, use "Add to Home Screen" to install it.
+1. In the repository's Settings, under Pages, deploy from the main branch.
+2. Open the address GitHub gives you. On a phone, use "Add to Home Screen" to install it.
 
 ## Links and credits
 
