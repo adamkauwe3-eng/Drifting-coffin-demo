@@ -7,7 +7,7 @@ const MEDIA = {
   menu: "",                         // a picture behind the main menu, in place of the drawn ship. JPG, PNG or WebP.
   // The Links page on the main menu. Each one is { name, to, note }. "to" has to start with https://. With none, there's no Links button.
   links: [
-    { name: "Play the demo", to: "https://adamkauwe3-eng.github.io/drifting-coffin-demo/", note: "The installable demo, online" },
+    { name: "Play the demo", to: "https://adamkauwe3-eng.github.io/Drifting-coffin-demo/", note: "The installable demo, online" },
     { name: "How it works", to: "https://claude.ai/artifact/Q4ao4KQfyQgbmRzuXo2Kmq", note: "The rules manifest: every system, table and test result" },
     { name: "Declaration of original rules and systems", to: "https://claude.ai/artifact/HhsNtWkuLRjeiyH6H6dcm5", note: "The designer's dated record of what is new here" },
   ],

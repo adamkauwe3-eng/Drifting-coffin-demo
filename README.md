@@ -6,7 +6,7 @@ This demo covers two parts of the ship, Crew Habitation and Command. Every door 
 
 ## Play
 
-Online: https://adamkauwe3-eng.github.io/drifting-coffin-demo/
+Online: https://adamkauwe3-eng.github.io/Drifting-coffin-demo/
 
 On a phone, open that address and choose Add to Home Screen. On a computer, choose Install in Chrome or Edge. It then opens as its own app. To keep a copy, use Code, then Download ZIP on this page. Play from the online address where you can: some model providers refuse calls from a page opened off disk.
 
