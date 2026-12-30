@@ -1,0 +1,15 @@
+These files are named in media.js and are not in this folder. Copy them from the game's own files into the media folder before you publish:
+
+media/hall-end.webp
+media/hall-side.webp
+media/hall-tee.webp
+media/laundry.webp
+media/locker-room.webp
+media/maintenance-landing.webp
+media/opening.mp4
+media/pantry.webp
+media/section-1.mp3
+media/section-2.mp3
+media/your-quarters.webp
+
+The Command pictures are in: six rooms, the area 2 halls and the two long-hall views.
