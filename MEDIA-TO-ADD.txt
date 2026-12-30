@@ -1,7 +1,0 @@
-These files are named in media.js and are not in this folder. Each is too large to copy out of the game from here. Upload them into the media folder from your own files:
-
-media/opening.mp4
-media/section-1.mp3
-media/section-2.mp3
-
-Without them the demo still runs: there is no opening video and no music.
