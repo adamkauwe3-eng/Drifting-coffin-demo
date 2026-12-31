@@ -186,7 +186,7 @@ const LOOSE = {
 };
 // Any ordinary thing can be picked up and used. These are the only ones that can't be there just because the player says so:
 // the ones the game keeps count of. It only looks at what the thing is, so a playing card and a suit jacket are fine.
-const COUNTED = /\b(guns?|rifles?|pistols?|shotguns?|launchers?|grenades?|explosives?|bombs?|molotovs?|flamethrowers?|claymores?|key ?cards?|access cards?|ammo|ammunition|bullets?|med ?kits?|trauma kits?|first aid kits?|stimulants?|syringes?|body armou?r|gas masks?|space ?suits?|(space )?walk suits?|swords?|halligans?)$/i;
+const COUNTED = /\b(guns?|rifles?|pistols?|shotguns?|launchers?|grenades?|explosives?|bombs?|molotovs?|flamethrowers?|claymores?|key ?cards?|access cards?|ammo|ammunition|bullets?|med ?kits?|trauma kits?|first aid kits?|stimulants?|syringes?|body armou?r|gas masks?|space ?suits?|(space )?walk suits?|swords?|halligans?|flame ?projectors?|schematics|blueprints?|(deck|ship) plans|(work|exo|loader|lifting|power(ed)?) ?frames?|exo ?(skeleton|suit)s?|power(ed)? (armou?r|suits?)|(implant|combat|neural|skill|data|brain) chips?|implants?|charges?|drones?|cloaks?|(riot|ballistic) shields?|(military|security|riot) (armou?r|vests?)|sealed helmets?|motion sensors?|sealant( foam)?|powered braces?|(light|glow) ?sticks?|(stun )?batons?|tasers?|(compound )?bows?|crossbows?|sledge ?hammers?|carbines?|(cs|tear) gas|gas (canisters?|grenades?)|(cargo |loader |hauler )?robots?|haulers?)$/i;
 const TRUST = 5;            // turns of sound technique the Major has to see before clearing the player on military weapons
 const HELD = ["long", "pistol", "shield", "body", "head"];
 const START_AMMO = { easy: 5, normal: 3, hard: 2, nightmare: 0 };
@@ -1916,6 +1916,10 @@ const Game = (() => {
       if (want.item || want.kit || want.mag || !want.object) return;
       { const i = mine(); if (i >= 0 && g.junk[g.stuff[i].name] && !Object.keys(KIT).some(k => g.meds[k] > 0 && KIT[k].name === want.object)) { want.ghost = false; want.real = true; return; } }   // what they made comes before anything it's named after
       if (/\b(spare )?mag(azine)?s?\b/.test(want.object) && g.magazines > 0 && ["drop", "give", "use", "none"].includes(want.do)) { want.mag = true; want.ghost = false; want.real = true; if (want.do !== "use" && want.do !== "none") want.object = ""; return; }   // the spare magazine is counted, so it has to come off the count
+      { // "the plasma pistol" isn't the pistol. A name that is some other real thing's whole name is that thing, and it has to be carried or lying here.
+        const o = want.object, own = carried(g).some(id => called(g, id).toLowerCase() === o), full = Object.keys(ITEM).filter(id => { const n = ITEM[id].name.toLowerCase(); return o === n || (" " + o).endsWith(" " + n); }).sort((p, q) => ITEM[q].name.length - ITEM[p].name.length)[0];
+        if (!own && full && !carried(g).includes(full) && !(g.left[spot()] || []).some(l => l[0] === full)) { want.ghost = true; return; }
+      }
       const mine2 = carried(g).find(id => names(called(g, id))), kit = Object.keys(KIT).find(k => names(KIT[k].name));
       if (mine2) { want.item = mine2; want.ghost = false; want.real = true; if (["attack", "shoot", "use", "drop", "give", "stow"].includes(want.do)) want.object = ""; return; }
       if (kit && g.meds[kit] > 0) { want.ghost = false; want.real = true; if (["drop", "give", "heal", "use"].includes(want.do)) { want.kit = kit; want.object = ""; } return; }
